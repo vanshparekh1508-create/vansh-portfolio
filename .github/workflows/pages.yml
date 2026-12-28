@@ -1,0 +1,28 @@
+name: Deploy Vansh Portfolio to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout portfolio
+        uses: actions/checkout@v4
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload static portfolio
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: Vansh Portfolio/dist
+      - name: Deploy to Pages
+        uses: actions/deploy-pages@v4
