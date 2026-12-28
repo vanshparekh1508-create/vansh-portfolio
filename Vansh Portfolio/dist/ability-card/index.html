@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Skyline studio · Vansh</title>
+<style>
+@font-face{font-family:Onest;src:url('../fonts/onest-latin.woff2') format('woff2');font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#180e11;color:white;font:500 16px Onest,Arial,sans-serif;user-select:none;touch-action:none}
+[hidden]{display:none!important}
+#scene,canvas,#stills,.shade{position:fixed;inset:0;width:100%;height:100%}
+#scene{display:grid;place-items:center}
+#stills{background:center/cover no-repeat}
+.shade{pointer-events:none;background:linear-gradient(#0006,transparent 16%,transparent 75%,#0004),radial-gradient(ellipse at 50% 50%,transparent 54%,#03061144)}
+header{position:fixed;top:max(22px,env(safe-area-inset-top));left:clamp(20px,3vw,54px);text-shadow:0 1px 8px #000b;line-height:1.55}
+header strong{display:block;font-size:14px;letter-spacing:.24em}
+#location{font-size:14px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;min-width:44px;background:#080f17a6;color:white;font:600 14px Onest,Arial,sans-serif;border:1px solid #ffffff55;border-radius:30px;backdrop-filter:blur(13px);cursor:pointer;padding:0 17px;white-space:nowrap}
+button:hover{background:#141d27}
+button:focus-visible{outline:3px solid #ffb868;outline-offset:4px}
+svg{height:17px;width:17px;fill:currentColor}
+#stats{position:fixed;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+body.basic:has(#stats:not([hidden])) #stills{filter:blur(14px) brightness(.5);transform:scale(1.14)!important}body.basic #stats{clip-path:none;width:min(84vw,600px);height:auto;text-align:center;left:50%;top:47%;transform:translate(-50%,-50%);padding:1.4em;background:#171610e8;color:#fff1da;border:1px solid #ffcc89}
+#stats b{color:#ffcf87;font-size:1.5em}
+@media(max-width:345px){header{left:12px}#location{font-size:12px}}
+
+#scene{outline:none;touch-action:none}
+#insideTools{position:fixed;inset:0;pointer-events:none}
+#insideTools button,#places,#pad{pointer-events:auto}
+#deskTools{position:absolute;top:max(16px,env(safe-area-inset-top));right:calc(max(16px,env(safe-area-inset-right)) + 113px);display:flex;gap:7px}
+#deskTools button{padding:0 14px;background:#17181abe;border-color:#fff3}
+#deskTools button:hover,#placesBtn[aria-expanded=true]{background:#413627}
+#deskTools #helpBtn{padding:0}
+#places{position:absolute;z-index:5;right:max(16px,env(safe-area-inset-right));top:max(74px,calc(env(safe-area-inset-top) + 55px));padding:9px;width:min(320px,92vw);border-radius:20px;max-height:calc(100dvh - 152px);overflow:auto;touch-action:pan-y;background:#141416f5;backdrop-filter:blur(16px);border:1px solid #fff2;display:grid;grid-template-columns:1fr 1fr;gap:5px;box-shadow:0 20px 80px #0005}
+#places button{justify-content:flex-start;text-align:left;border:none;border-radius:11px;padding:0 12px;font-size:14px;background:#ffffff0b;white-space:normal;line-height:1.15}
+#places button:hover,#places button:focus-visible{background:#634e33}
+#places [data-place=studio]{grid-column:span 2;color:#ffd797}
+#help,#object{position:absolute;bottom:5.25%;left:50%;transform:translateX(-50%);text-align:center;background:#101014d6;backdrop-filter:blur(13px);border:1px solid #ffffff24;border-radius:20px;color:#fff4e8;font-size:14px;line-height:1.5;width:max-content;max-width:90%;padding:10px 18px}
+#object{bottom:16%;font-weight:600;color:#ffeac9}
+#insideTools #back{position:absolute;bottom:5%;left:50%;transform:translateX(-50%)}
+#pad{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:20px;border-radius:50%;width:110px;height:110px;background:#1013145c;border:1px solid #fff7;box-shadow:inset 0 0 22px #0002;align-items:center;justify-content:center;touch-action:none;display:none}
+#stick{width:45px;height:45px;border-radius:100%;background:#fff9;box-shadow:0 4px 12px #0004}
+#pad::before,#pad::after{content:'';position:absolute;inset:12% 50%;width:1px;background:#fff4}
+#pad::after{transform:rotate(90deg)}
+.mobileTips{display:none}
+body:not(.basic):has(#insideTools:not([hidden])) header{pointer-events:none}
+body:has(#insideTools:not([hidden])) #location{max-width:32vw;display:block}
+@media(max-width:880px),(pointer:coarse){
+ #pad{display:flex}
+ #help{bottom:155px;max-width:calc(100vw - 38px)}
+ #object{bottom:160px}
+ #back{bottom:94px!important}
+ .desktopTips{display:none}.mobileTips{display:block}
+}
+@media(max-width:480px){
+ #deskTools{right:125px;gap:5px}#deskTools button{padding:0 10px;min-width:39px}
+ #location{font-size:12px}
+ #deskTools svg{display:none}
+ header{left:15px}
+ #places{width:calc(100vw - 32px)}
+}
+@media(max-width:365px){#helpBtn{display:none}}
+body.basic #helpBtn,body.basic #pad,body.basic #back,body.basic #help,body.basic #object{display:none!important}
+body.basic #insideTools{z-index:2}
+body.basic #stats{max-height:66dvh;overflow:auto;touch-action:pan-y}
+</style>
+</head>
+<body>
+<div id="scene" tabindex="-1" aria-label="Skyline studio walkthrough"><div id="stills" style="background-image:url('views/studio.jpg')"></div></div>
+<div class="shade"></div>
+<header><strong>VANSH</strong><span id="location" aria-live="polite">Skyline studio</span></header>
+<div id="insideTools" hidden>
+ <div id="deskTools">
+ <button id="placesBtn" aria-controls="places" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Places</button>
+ <button id="helpBtn" aria-label="Movement help" title="Movement help">?</button>
+ </div>
+ <div id="places" hidden></div>
+ <div id="help" hidden><span class="desktopTips">WASD to walk · Drag to look · Click to approach · Scroll to zoom</span><span class="mobileTips">Use the joystick to walk. Drag to look around and tap an object to get closer.</span></div>
+ <div id="object" hidden></div>
+ <div id="pad" aria-label="Walk"><div id="stick"></div></div>
+ <button id="back" hidden>Back</button>
+</div>
+<section id="stats" hidden aria-label="Achievements" aria-live="polite"></section>
+<script type="module" src="tour.js"></script>
+</body></html>
